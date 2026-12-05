@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A lo Alexis · Aquí no hablo yo, habla mi cabeza</title>
+<meta name="description" content="Periodismo, vídeo, freelance, narraciones y podcast de Alexis Sánchez Díaz.">
+<style>
+  :root {
+    --bg: #121119;
+    --surface: #1c1a27;
+    --surface-2: #26233a;
+    --ink: #f4f1ea;
+    --muted: #a19cb3;
+    --green: #6BE58A;
+    --yellow: #FFD23F;
+    --orange: #FF8A3D;
+    --coral: #FF5C4D;
+    --purple: #A77BFF;
+    --line: #34304a;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6; min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  a { color: inherit; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.1; font-weight: 700; }
+  h3 { font-weight: 700; line-height: 1.2; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .strip { display: flex; height: 6px; }
+  .strip span { flex: 1; }
+  .bg-green { background: var(--green); } .bg-yellow { background: var(--yellow); }
+  .bg-orange { background: var(--orange); } .bg-coral { background: var(--coral); }
+  .bg-purple { background: var(--purple); }
+  .c-green { color: var(--green); } .c-yellow { color: var(--yellow); }
+  .c-orange { color: var(--orange); } .c-coral { color: var(--coral); }
+  .c-purple { color: var(--purple); }
+
+  /* Cabecera */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(18, 17, 25, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; flex-wrap: wrap; }
+  .logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+  .logo b { color: var(--yellow); }
+  nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-size: 0.9rem; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+
+  /* Portada */
+  .hero { padding: 90px 0 70px; }
+  .eyebrow { font-size: 0.8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); font-weight: 700; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); max-width: 14ch; }
+  .hero h1 em { font-style: normal; color: var(--yellow); }
+  .hero p.lead { margin-top: 26px; max-width: 58ch; font-size: 1.1rem; color: var(--muted); }
+  .hero .quote {
+    margin-top: 34px; display: inline-block; padding: 14px 20px;
+    border-left: 4px solid var(--green); background: var(--surface);
+    font-family: Georgia, serif; font-size: 1.15rem; font-style: italic;
+  }
+
+  /* Secciones */
+  section.block { padding: 70px 0; border-top: 1px solid var(--line); }
+  .head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .head h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+  .head h2 a { text-decoration: none; }
+  .head h2 a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .head p { color: var(--muted); width: 100%; max-width: 62ch; }
+  .tag {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 999px; color: var(--bg); background: var(--c, var(--yellow));
+  }
+
+  /* Tarjetas de la portada de cada sección */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; text-decoration: none; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s; color: var(--c);
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--c); }
+  .thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--c), #121119); }
+  .card .body { padding: 18px 20px 22px; }
+  .card .meta { font-size: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+  .card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--ink); }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Filas tipo lista (formato de la imagen de referencia) */
+  .list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .row {
+    position: relative; display: grid; grid-template-columns: 120px 1fr 200px; gap: 22px; align-items: center;
+    padding: 18px 40px 18px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+    color: var(--ink); transition: background .2s;
+  }
+  .row:hover { background: var(--surface); }
+  .row .thumb { aspect-ratio: auto; height: 84px; border-radius: 4px; }
+  .row h3 { font-size: 1.45rem; color: var(--c); margin-bottom: 4px; }
+  .row small { display: block; font-size: .78rem; color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .row p { color: var(--muted); font-size: .95rem; }
+  .row .meta { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); font-weight: 700; text-align: right; }
+  .row .bar { position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
+  .row .idx { font-family: Georgia, serif; font-size: 1.6rem; color: var(--c); }
+
+  /* Portadas: cuadrícula grande para destacar la imagen */
+  .covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
+  .cover { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); }
+  .cover .frame { aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, var(--c), #121119 90%); transition: transform .2s; }
+  .cover:hover .frame { transform: translateY(-4px); }
+  .cover .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover h3 { font-size: 1.35rem; color: var(--c); }
+  .cover p { color: var(--muted); font-size: .95rem; }
+
+  /* Vistas (páginas dentro de la web) */
+  .back { display: inline-block; margin-bottom: 26px; color: var(--muted); text-decoration: none; font-size: .95rem; }
+  .back:hover { color: var(--ink); }
+  .view-head { margin-bottom: 34px; }
+  .view-head .eyebrow { color: var(--c); }
+  .view-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); color: var(--c); }
+  .view-head p { color: var(--muted); margin-top: 12px; max-width: 62ch; }
+
+  /* Feed vertical tipo TikTok */
+  .feed {
+    height: 78vh; overflow-y: auto; scroll-snap-type: y mandatory;
+    border-radius: 18px; border: 1px solid var(--line); background: var(--surface);
+    scroll-behavior: smooth;
+  }
+  .reel {
+    height: 78vh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center;
+    gap: 36px; padding: 24px;
+  }
+  .phone {
+    height: 70vh; aspect-ratio: 9 / 16; border-radius: 22px; padding: 18px;
+    background: linear-gradient(170deg, var(--c) 0%, #121119 90%);
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  }
+  .ph-top { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--ink); opacity: .8; }
+  .ph-title { font-family: Georgia, serif; font-size: 1.5rem; color: var(--ink); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  .reel-info { max-width: 380px; }
+  .reel-info h3 { font-size: 1.6rem; margin: 12px 0 10px; color: var(--c); }
+  .reel-info p { color: var(--muted); margin-bottom: 10px; }
+  .reel-info .stat { color: var(--ink); font-weight: 700; }
+  .btn {
+    display: inline-block; margin-top: 8px; padding: 12px 22px; border-radius: 999px; text-decoration: none;
+    background: var(--c); color: var(--bg); font-weight: 700;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .pending { display: inline-block; margin-top: 8px; font-size: .85rem; color: var(--muted); font-style: italic; }
+
+  /* Contacto */
+  .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start; }
+  .avatar {
+    aspect-ratio: 4 / 5; border-radius: 18px;
+    background: linear-gradient(160deg, #A77BFF 0%, #FF5C4D 55%, #FFD23F 100%);
+    display: flex; align-items: flex-end; padding: 18px;
+    color: var(--bg); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .about p { margin-bottom: 16px; color: #d9d5e6; font-size: 1.05rem; }
+  .facts { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
+  .facts li { background: var(--surface); border-left: 4px solid var(--purple); padding: 12px 16px; border-radius: 8px; font-size: .95rem; }
+  .facts li strong { color: var(--ink); }
+
+  .contact {
+    background: var(--surface-2); border-radius: 18px; padding: 42px;
+    display: grid; gap: 26px; grid-template-columns: 1fr 1fr; align-items: center;
+  }
+  .contact h3 { font-size: 2rem; font-family: Georgia, serif; }
+  .contact p { color: var(--muted); margin-top: 8px; }
+  .contact-list { list-style: none; display: grid; gap: 10px; }
+  .contact-list a {
+    display: block; padding: 12px 16px; border-radius: 10px; background: var(--bg);
+    text-decoration: none; font-size: .95rem; word-break: break-all;
+  }
+  .contact-list a:hover { outline: 1px solid var(--yellow); }
+  .contact-list span { color: var(--yellow); font-weight: 700; display: inline-block; width: 92px; }
+
+  /* Juego */
+  .game { background: var(--surface); border-radius: 18px; padding: 34px; border: 1px solid var(--line); }
+  .game .sub { color: var(--muted); margin-bottom: 22px; }
+  .qcount { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+  .headline { font-family: Georgia, serif; font-size: 1.4rem; padding: 24px; background: var(--bg); border-radius: 12px; margin-bottom: 18px; min-height: 96px; }
+  .options { display: flex; gap: 12px; flex-wrap: wrap; }
+  .opt {
+    font: inherit; font-weight: 700; padding: 12px 22px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--purple); background: transparent; color: var(--ink); transition: background .15s;
+  }
+  .opt:hover:not(:disabled) { background: var(--purple); color: var(--bg); }
+  .opt:disabled { opacity: .45; cursor: default; }
+  .opt.next { border-color: var(--green); }
+  .opt.next:hover { background: var(--green); }
+  .feedback { margin-top: 16px; min-height: 26px; color: var(--ink); }
+  .big { font-family: Georgia, serif; font-size: 1.8rem; color: var(--yellow); margin-bottom: 18px; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 12px; }
+    .grid, .grid.three, .about, .contact { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 70px 1fr; padding-right: 22px; }
+    .row .thumb { height: 60px; }
+    .row .meta { display: none; }
+    .reel { flex-direction: column; gap: 16px; }
+    .phone { height: 56vh; }
+    .reel-info { max-width: none; text-align: center; }
+    .contact { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strip" aria-hidden="true">
+  <span class="bg-green"></span><span class="bg-yellow"></span><span class="bg-orange"></span><span class="bg-coral"></span><span class="bg-purple"></span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">A lo Alexis<b>.</b></a>
+    <nav>
+      <ul>
+        <li><a href="#periodismo">Periodismo</a></li>
+        <li><a href="#freelance">Freelance</a></li>
+        <li><a href="#narraciones">Narraciones</a></li>
+        <li><a href="#podcast">Podcast</a></li>
+        <li><a href="#juego">Juego</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ====== INICIO (portada de la web) ====== -->
+  <div id="home">
+
+    <section class="hero wrap" id="inicio">
+      <p class="eyebrow">Periodista · Creador · Narrador a ratos</p>
+      <h1>Aquí no hablo yo, <em>habla mi cabeza.</em></h1>
+      <p class="lead">Me muevo entre noticias, vídeos, redes sociales y alguna que otra obsesión. Me gusta contar historias, crear contenido que conecte y encontrar nuevas formas de comunicar. Entre la escritura, la investigación y el deporte, siempre hay algo que merece la pena contar. El periodismo es el punto de partida, pero la curiosidad no tiene límites.</p>
+      <div class="quote">Tener cosas en la cabeza y no contarlas es desperdiciar espacio.</div>
+    </section>
+
+    <!-- PERIODISMO -->
+    <section class="block" id="periodismo" style="--c: var(--yellow)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Periodismo</span>
+          <h2 class="c-yellow">Lo que escribo y <em>lo que filmo</em></h2>
+          <p>Mi trabajo periodístico, en pantalla y en papel. Vídeos, portadas y artículos que he hecho, ordenados por proyecto.</p>
+        </div>
+        <div class="grid">
+          <a class="card" href="#video-rpp" style="--c: var(--yellow)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Vídeo · RPP</div><h3>Video para RPP</h3><p>Vídeos verticales para TikTok, hechos para RPP.</p></div>
+          </a>
+          <a class="card" href="#portadas" style="--c: var(--yellow)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Diseño</div><h3>Portadas</h3><p>Portadas pensadas para SEO de YouTube y con titulares llamativos.</p></div>
+          </a>
+          <a class="card" href="#articulos-espana" style="--c: var(--yellow)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Redacción</div><h3>Redacción periodística</h3><p>Textos publicados en medios españoles.</p></div>
+          </a>
+          <a class="card" href="#esquina-informativa" style="--c: var(--yellow)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">TikTok</div><h3>Esquina Informativa</h3><p>Noticias en formato vertical, con una mirada cercana.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREELANCE -->
+    <section class="block" id="freelance" style="--c: var(--orange)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Freelance</span>
+          <h2 class="c-orange">Vídeo para <em>marcas y redes</em></h2>
+          <p>Trabajo hecho para clientes: videos para redes sociales aplicando técnicas publicitarias.</p>
+        </div>
+        <div class="grid three">
+          <a class="card" href="#cliente-lizaraso" style="--c: var(--orange)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Estilo · TikTok</div><h3>Lizaraso Cueros</h3><p>Contenido para la venta de productos de cuero, con resultados positivos y ventas en aumento.</p></div>
+          </a>
+          <a class="card" href="#cliente-vida-esencia" style="--c: var(--orange)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Estilo de vida · TikTok</div><h3>Vida Esencia</h3><p>Contenido orgánico y de ventas para gomitas medicinales, pensado para conectar con su público.</p></div>
+          </a>
+          <a class="card" href="#cliente-nevved" style="--c: var(--orange)">
+            <div class="thumb"></div>
+            <div class="body"><div class="meta">Estilo · TikTok</div><h3>Naved Eyewear</h3><p>Videos para redes sociales orientados a la venta de lentes, con un enfoque por campañas.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRACIONES -->
+    <section class="block" id="narraciones" style="--c: var(--green)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Narraciones</span>
+          <h2 class="c-green"><a href="#narraciones-todas">Goles <em>contados a mi manera</em></a></h2>
+          <p>Mis narraciones de fútbol de otros tiempos. Pulsa una para escucharla cuando la subas.</p>
+        </div>
+        <div class="list" id="narr-preview"></div>
+        <p style="margin-top:22px"><a class="btn" href="#narraciones-todas" style="--c: var(--green)">Ver todas las narraciones</a></p>
+      </div>
+    </section>
+
+    <!-- PODCAST -->
+    <section class="block" id="podcast" style="--c: var(--coral)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Podcast</span>
+          <h2 class="c-coral"><a href="#podcast-todos">¿Nos escuchamos?</a></h2>
+          <p>Podcast conversacional sobre el presente de la realidad del Perú. Comenzó en 2023 y se realizó hasta 2024.</p>
+        </div>
+        <div class="list" id="podcast-list"></div>
+        <p style="margin-top:22px"><a class="btn" href="#podcast-todos" style="--c: var(--coral)">Ver todos los podcasts</a></p>
+      </div>
+    </section>
+
+    <!-- JUEGO -->
+    <section class="block" id="juego" style="--c: var(--purple)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Juego</span>
+          <h2 class="c-purple">Verdadero <em>o falso futbolístico</em></h2>
+          <p>Una ronda corta de preguntas de fútbol. Respondes, lees la explicación y pasas a la siguiente.</p>
+        </div>
+        <div class="game">
+          <div id="quiz"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="block" id="sobre-mi" style="--c: var(--purple)">
+      <div class="wrap">
+        <div class="head">
+          <span class="tag">Sobre mí</span>
+          <h2 class="c-purple">¿Quién está detrás?</h2>
+        </div>
+        <div class="about">
+          <div class="avatar">Foto</div>
+          <div>
+            <p>Mi nombre es Alexis Sánchez Díaz. Si has llegado hasta aquí, seguramente te interesa saber quién está detrás de esta página, que probablemente anda perdida en internet. Hoy vivo en España y terminé en el periodismo porque es lo que me apasiona.</p>
+            <p>Soy fanático del fútbol, me encanta la música y paso mi tiempo libre en YouTube o viajando por las páginas de algún libro.</p>
+            <ul class="facts">
+              <li><strong>Dónde estoy:</strong> Toledo, España.</li>
+              <li><strong>Qué hago:</strong> periodismo, edición y realización.</li>
+              <li><strong>Qué me gusta:</strong> los deportes, las historias y la música.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="block" id="contacto" style="--c: var(--yellow)">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h3>¿Hablamos?</h3>
+            <p>Para trabajos, colaboraciones o simplemente para contarme algo que te haya parecido interesante.</p>
+          </div>
+          <ul class="contact-list">
+            <li><a href="https://www.instagram.com/alesan.29" target="_blank" rel="noopener"><span>Instagram</span>@alesan.29</a></li>
+            <li><a href="https://www.linkedin.com/in/alexissancchez" target="_blank" rel="noopener"><span>LinkedIn</span>linkedin.com/in/alexissancchez</a></li>
+            <li><a href="mailto:sanchez.diaz.alexis29@gmail.com"><span>Gmail</span>sanchez.diaz.alexis29@gmail.com</a></li>
+            <li><a href="tel:+34657683970"><span>España</span>+34 657 683 970</a></li>
+            <li><a href="tel:+51998808376"><span>Perú</span>+51 998 808 376</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ====== VISTAS INTERNAS (se abren al hacer clic) ====== -->
+  <div id="views" hidden>
+    <div class="wrap" style="padding-top:50px; padding-bottom:70px">
+      <a class="back" href="#inicio">← Volver al inicio</a>
+      <div id="view-root"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 A lo Alexis</span>
+    <span>España</span>
+  </div>
+</footer>
+
+<script>
+  /* ---------- CONTENIDO ---------- */
+
+  const VIEWS = {
+    "video-rpp": {
+      kind: "feed", color: "var(--yellow)", label: "Video RPP",
+      eyebrow: "Periodismo", title: "Video para RPP",
+      intro: "Videos verticales para TikTok. Desliza hacia abajo para ver el siguiente.",
+      items: [
+        { title: "La crítica de ‘El Tanke’ Arias", desc: "Jesús ‘El Tanke’ Arias enfurecido con quienes dicen que Argentina es favorecido en el Mundial 2026.", link: "" },
+        { title: "Título del video 2", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 3", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 4", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 5", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 6", desc: "Descripción pendiente.", link: "" }
+      ]
+    },
+    "esquina-informativa": {
+      kind: "feed", color: "var(--yellow)", label: "Esquina Informativa",
+      eyebrow: "Periodismo", title: "Esquina Informativa",
+      intro: "Noticias en formato vertical para redes sociales, política, cultura, deportes y más.",
+      items: [
+        { title: "Bebé abandonada en Perú", desc: "Tiktok de una noticia social.", stat: "1,9 millones de visualizaciones", link: "" },
+        { title: "Título del video 2", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 3", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 4", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 5", desc: "Descripción pendiente.", link: "" },
+        { title: "Título del video 6", desc: "Descripción pendiente.", link: "" }
+      ]
+    },
+    "portadas": {
+      kind: "covers", color: "var(--yellow)", label: "Portadas",
+      eyebrow: "Periodismo", title: "Portadas",
+      intro: "Cada portada enlaza al video correspondiente, en una pestaña nueva.",
+      items: [
+        { title: "Debate electoral Perú 2026", desc: "Portada hecha para RPP Noticias, adaptada para SEO de YouTube y con un titular llamativo.", meta: "RPP Noticias", link: "" },
+        { title: "Nombre de la portada 2", desc: "Descripción pendiente.", meta: "Portada", link: "" },
+        { title: "Nombre de la portada 3", desc: "Descripción pendiente.", meta: "Portada", link: "" },
+        { title: "Nombre de la portada 4", desc: "Descripción pendiente.", meta: "Portada", link: "" }
+      ]
+    },
+    "articulos-espana": {
+      kind: "list", color: "var(--yellow)", label: "Artículos",
+      eyebrow: "Periodismo", title: "Redacción periodística",
+      intro: "Artículos redactados para ‘El <a href=\"http://constitucional.es\" target=\"_blank\" rel=\"noopener\">Constitucional.es</a>’ sobre política, temas sociales, cultura y más.",
+      items: [
+        { title: "Sánchez contra PP y Vox", desc: "El presidente del Gobierno sostiene que los populares y Vox no aceptarían una derrota electoral.", meta: "España · Artículo", link: "" },
+        { title: "Titular del artículo 2", desc: "Bajada pendiente.", meta: "Artículo", link: "" },
+        { title: "Titular del artículo 3", desc: "Bajada pendiente.", meta: "Artículo", link: "" },
+        { title: "Titular del artículo 4", desc: "Bajada pendiente.", meta: "Artículo", link: "" }
+      ]
+    },
+    "cliente-lizaraso": {
+      kind: "feed", color: "var(--orange)", label: "Lizaraso Cueros",
+      eyebrow: "Freelance · Estilo · TikTok", title: "Lizaraso Cueros",
+      intro: "Contenido para la venta de productos de cuero, con resultados positivos y ventas en aumento.",
+      items: [
+        { title: "Video 1", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 2", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 3", desc: "Descripción pendiente.", link: "" }
+      ]
+    },
+    "cliente-vida-esencia": {
+      kind: "feed", color: "var(--orange)", label: "Vida Esencia",
+      eyebrow: "Freelance · Estilo de vida · TikTok", title: "Vida Esencia",
+      intro: "Contenido orgánico y de ventas para gomitas medicinales, pensado para conectar con su público.",
+      items: [
+        { title: "Video 1", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 2", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 3", desc: "Descripción pendiente.", link: "" }
+      ]
+    },
+    "cliente-nevved": {
+      kind: "feed", color: "var(--orange)", label: "Naved Eyewear",
+      eyebrow: "Freelance · Estilo · TikTok", title: "Naved Eyewear",
+      intro: "Videos para redes sociales orientados a la venta de lentes, con un enfoque por campañas.",
+      items: [
+        { title: "Video 1", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 2", desc: "Descripción pendiente.", link: "" },
+        { title: "Video 3", desc: "Descripción pendiente.", link: "" }
+      ]
+    },
+    "podcast-todos": {
+      kind: "list", color: "var(--coral)", label: "Podcast",
+      eyebrow: "Podcast", title: "¿Nos escuchamos?",
+      intro: "Podcast conversacional sobre el presente de la realidad del Perú. Comenzó en 2023 y se realizó hasta 2024.",
+      items: [
+        { title: "El Congreso Peruano", desc: "Política", meta: "15 agosto 2024", link: "https://open.spotify.com/episode/1X68jU7Q554PA8mOWMiBjY?si=2Wk8-05qTumaR1sY-s6kpw" },
+        { title: "Dina Boluarte en aprietos", desc: "Política", meta: "6 junio 2024", link: "https://open.spotify.com/episode/2IIrZja65fizlic4TBDacx?si=mvqAWICuRTyBkaTrmvColw" },
+        { title: "Investigación periodística", desc: "Política", meta: "28 mayo 2024", link: "https://open.spotify.com/episode/1InjmSweMd5BzYkNQk0N2S?si=ABFCLUM4T-23d6SJK3w74A" }
+      ]
+    },
+    "narraciones-todas": {
+      kind: "list", color: "var(--green)", label: "Narraciones",
+      eyebrow: "Narraciones", title: "Goles contados a mi manera",
+      intro: "Mis narraciones de fútbol de otros tiempos, en orden. Pulsa una para escucharla en YouTube.",
+      items: [
+        { idx: "01", title: "Alianza Lima vs Emelec", desc: "Amistoso", meta: "12 enero 2025", link: "https://www.youtube.com/watch?v=eucdjLLdMSQ" },
+        { idx: "02", title: "Arsenal vs Shakhtar", desc: "Champions League", meta: "22 octubre 2024", link: "https://www.youtube.com/watch?v=S5FoM2cwirg" },
+        { idx: "03", title: "Brujas vs Aston Villa", desc: "Champions League", meta: "Noviembre 2024", link: "https://www.youtube.com/watch?v=aqSTbS_8fAg" },
+        { idx: "04", title: "Leicester vs Nottingham Forest", desc: "Europa League", meta: "25 octubre 2025", link: "https://www.youtube.com/watch?v=8ubRZbuXMSg" },
+        { idx: "05", title: "Slavia Bratislava vs Milan", desc: "Champions League", meta: "26 noviembre 2024", link: "https://www.youtube.com/watch?v=sfFhusTwcoQ" },
+        { idx: "06", title: "Tigres vs San Luis", desc: "Liga MX", meta: "2 diciembre 2024", link: "https://www.youtube.com/watch?v=rtp8AKYI_Uo" },
+        { idx: "07", title: "Ucrania vs Georgia", desc: "Nations League", meta: "11 octubre 2024", link: "https://www.youtube.com/watch?v=ozGKc6Do9Wo&t=5954s" },
+        { idx: "08", title: "Perú vs Bolivia", desc: "Eliminatorias", meta: "21 marzo 2025", link: "https://www.youtube.com/watch?v=KYStLbaEWGc" }
+      ]
+    }
+  };
+
+  const NARR_PREVIEW = [VIEWS["narraciones-todas"].items[0], VIEWS["narraciones-todas"].items[1], VIEWS["narraciones-todas"].items[6]];
+
+  const PODCAST = VIEWS["podcast-todos"].items;
+
+  const QUIZ = [
+    { q: "Lionel Messi jugó en el FC Barcelona.", a: true, e: "Debutó en 2004 y se fue en 2021." },
+    { q: "Diego Maradona jugó en el Real Madrid.", a: false, e: "Pasó por Boca, Barcelona y Napoli, pero nunca por el Real Madrid." },
+    { q: "El Leicester City fue campeón de la Premier League en 2016.", a: true, e: "Una de las historias más sorprendentes del fútbol." },
+    { q: "El Real Madrid ganó la Champions League en 2022.", a: true, e: "Venció al Liverpool en París." },
+    { q: "Perú jugó un Mundial en 2018.", a: true, e: "Rusia 2018 fue su última participación mundialista." },
+    { q: "Argentina ganó el Mundial de 2014.", a: false, e: "Alemania fue campeona en Brasil y Argentina perdió la final." },
+    { q: "Pelé jugó toda su carrera en el Santos.", a: false, e: "También jugó en el New York Cosmos." },
+    { q: "Cienciano ganó la Copa Sudamericana en 2003.", a: true, e: "Alianza Lima, en cambio, no tiene ningún título internacional." },
+    { q: "Alianza Lima ganó la Copa Libertadores en 1997.", a: false, e: "Alianza Lima no tiene títulos internacionales. Ese torneo lo ganó Cruzeiro." },
+    { q: "Brasil tiene cinco Copas del Mundo.", a: true, e: "Ganó en 1958, 1962, 1970, 1994 y 2002." }
+  ];
+
+  /* ---------- RENDER ---------- */
+
+  function listHTML(items, color) {
+    return items.map(it => {
+      const tag = it.link ? "a" : "div";
+      const attrs = it.link ? `href="${it.link}" target="_blank" rel="noopener"` : "";
+      return `<${tag} class="row" ${attrs} style="--c:${color}">
+        <span class="thumb"></span>
+        <div>
+          ${it.idx ? `<span class="idx">${it.idx}</span>` : ""}
+          <h3>${it.title}</h3>
+          <small>${it.desc}</small>
+        </div>
+        <span class="meta">${it.meta || ""}${it.link ? " · Escuchar ▶" : ""}</span>
+        <span class="bar"></span>
+      </${tag}>`;
+    }).join("");
+  }
+
+  function feedHTML(v) {
+    return `<div class="feed">` + v.items.map((it, i) => `
+      <article class="reel">
+        <div class="phone">
+          <span class="ph-top">${v.label} · ${i + 1}/${v.items.length}</span>
+          <span class="ph-title">${it.title}</span>
+        </div>
+        <div class="reel-info">
+          <span class="tag">${v.label}</span>
+          <h3>${it.title}</h3>
+          <p>${it.desc}</p>
+          ${it.stat ? `<p class="stat">${it.stat}</p>` : ""}
+          ${it.link
+            ? `<a class="btn" href="${it.link}" target="_blank" rel="noopener">Ver en TikTok</a>`
+            : `<span class="pending">Enlace pendiente</span>`}
+        </div>
+      </article>`).join("") + `</div>`;
+  }
+
+  function coversHTML(v) {
+    return `<div class="covers">` + v.items.map(it => {
+      const tag = it.link ? "a" : "div";
+      const attrs = it.link ? `href="${it.link}" target="_blank" rel="noopener"` : "";
+      const frame = it.img ? `<img src="${it.img}" alt="${it.title}">` : "";
+      return `<${tag} class="cover" ${attrs} style="--c:${v.color}">
+        <div class="frame">${frame}</div>
+        <h3>${it.title}</h3>
+        <p>${it.desc}${it.link ? "" : " · Enlace pendiente"}</p>
+      </${tag}>`;
+    }).join("") + `</div>`;
+  }
+
+  function renderView(key) {
+    const v = VIEWS[key];
+    const body = v.kind === "feed" ? feedHTML(v)
+      : v.kind === "covers" ? coversHTML(v)
+      : `<div class="list">${listHTML(v.items, v.color)}</div>`;
+    document.getElementById("view-root").innerHTML = `
+      <section style="--c:${v.color}">
+        <div class="view-head">
+          <p class="eyebrow">${v.eyebrow}</p>
+          <h1>${v.title}</h1>
+          <p>${v.intro}</p>
+        </div>
+        ${body}
+      </section>`;
+  }
+
+  /* ---------- ROUTER (una vista por enlace #nombre) ---------- */
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const home = document.getElementById("home");
+    const views = document.getElementById("views");
+    if (VIEWS[h]) {
+      home.hidden = true;
+      views.hidden = false;
+      renderView(h);
+      window.scrollTo({ top: 0 });
+    } else {
+      views.hidden = true;
+      home.hidden = false;
+      const el = h && document.getElementById(h);
+      if (el) el.scrollIntoView();
+      else window.scrollTo({ top: 0 });
+    }
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- JUEGO ---------- */
+
+  let order = [], qi = 0, pts = 0;
+
+  function startGame() {
+    order = [...QUIZ].sort(() => Math.random() - 0.5);
+    qi = 0; pts = 0; renderQ();
+  }
+
+  function renderQ() {
+    const area = document.getElementById("quiz");
+    if (qi >= order.length) {
+      area.innerHTML = `<p class="big">Sumaste ${pts} de ${order.length}.</p>
+        <button class="opt next" id="again">Jugar otra vez</button>`;
+      document.getElementById("again").onclick = startGame;
+      return;
+    }
+    const item = order[qi];
+    area.innerHTML = `
+      <p class="qcount">Pregunta ${qi + 1} de ${order.length}</p>
+      <div class="headline">${item.q}</div>
+      <div class="options">
+        <button class="opt" data-v="1">Verdadero</button>
+        <button class="opt" data-v="0">Falso</button>
+        <button class="opt next" id="next" hidden>Siguiente</button>
+      </div>
+      <p class="feedback" id="fb"></p>`;
+    area.querySelectorAll("[data-v]").forEach(b => b.onclick = () => answer(b.dataset.v === "1"));
+    document.getElementById("next").onclick = () => { qi++; renderQ(); };
+  }
+
+  function answer(v) {
+    const item = order[qi];
+    const ok = v === item.a;
+    if (ok) pts++;
+    document.querySelectorAll("#quiz [data-v]").forEach(b => b.disabled = true);
+    const fb = document.getElementById("fb");
+    fb.innerHTML = (ok ? "¡Correcto! " : `Era ${item.a ? "verdadero" : "falso"}. `) + item.e;
+    fb.style.color = ok ? "var(--green)" : "var(--coral)";
+    document.getElementById("next").hidden = false;
+  }
+
+  /* ---------- INICIO ---------- */
+
+  document.getElementById("narr-preview").innerHTML = listHTML(NARR_PREVIEW, "var(--green)");
+  document.getElementById("podcast-list").innerHTML = listHTML(PODCAST, "var(--coral)");
+  startGame();
+  route();
+</script>
+</body>
+</html>
